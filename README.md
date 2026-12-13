@@ -96,6 +96,7 @@ This template deploys four interconnected services:
 - Time-series database for metrics collection
 - Configured with sensible defaults for monitoring
 - Persistent volume for metrics data
+- Scrape jobs come from service variables (see "Prometheus scrape jobs" below)
 
 ### Loki
 - Log aggregation system designed to be cost-effective
@@ -135,6 +136,22 @@ To send data from your other Railway applications to this observability stack:
    ```
 2. Configure your application's logging, metrics, or tracing libraries to use these URLs
 3. Your application data will automatically appear in your Grafana dashboards
+
+## Prometheus scrape jobs
+
+`prometheus/start.sh` writes the Prometheus configuration from service variables each time the service starts. This repository is public, so the configuration holds no secret: the backend metrics key, secret and organization id are written to files at start, and the configuration names only those files.
+
+| Variable | Use |
+| --- | --- |
+| `PROMETHEUS_ENVIRONMENT_LABEL` | Value of the `environment` label on every job. Defaults to `RAILWAY_ENVIRONMENT_NAME`. |
+| `SCRAPE_BACKEND_TARGET` | `host:port` of the backend, for example `assethub-backend.railway.internal:3000`. Adds the `ah-backend` job. |
+| `METRICS_API_KEY`, `METRICS_API_SECRET`, `METRICS_ORGANIZATION_ID` | Sent as `x-api-key`, `x-api-secret` and `x-organization-id` to the backend. Required with `SCRAPE_BACKEND_TARGET`. |
+| `SCRAPE_DB_LISTENER_TARGET` | `host:port` of the db-listener, for example `db-listener.railway.internal:3001`. Adds the `ah-db-listener` job. |
+
+- Without `SCRAPE_*` variables, Prometheus scrapes only itself.
+- The job names `prometheus`, `ah-backend` and `ah-db-listener` stay fixed, because the Grafana "Up time Alert" groups by job.
+- A missing secret or a target with other characters than letters, digits, `.`, `:`, `_` and `-` stops the start with a message in the deploy log.
+- Check the generated configuration in a running service with `cat /tmp/prometheus/prom.yml`.
 
 ## Customizing Your Stack
 
