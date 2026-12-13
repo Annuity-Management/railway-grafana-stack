@@ -69,12 +69,12 @@ Each service has its own `VERSION` environment variable that can be set independ
 - **Prometheus Service**: Set `VERSION` to control the Prometheus Docker image tag
 - **Tempo Service**: Set `VERSION` to control the Tempo Docker image tag
 
-By default, all services use the `latest` tag, but you can pin specific versions for stability:
+Set `VERSION` to a specific tag on every service, never `latest`. The Grafana service builds from the `grafana/grafana` image, because `grafana/grafana-oss` has no releases after 13.0.2.
 
 Examples:
-- Grafana: `VERSION=11.5.2`
-- Loki: `VERSION=3.4.2`
-- Prometheus: `VERSION=v3.2.1`
+- Grafana: `VERSION=13.0.15`
+- Loki: `VERSION=3.7.11`
+- Prometheus: `VERSION=v3.17.0`
 - Tempo: `VERSION=2.9.0`
 
 This allows you to update each component independently as needed.
