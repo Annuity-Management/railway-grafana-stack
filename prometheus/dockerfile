@@ -1,4 +1,4 @@
-ARG VERSION=v3.2.1
+ARG VERSION=v3.17.0
 
 FROM prom/prometheus:${VERSION}
 
