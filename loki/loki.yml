@@ -13,6 +13,12 @@ common:
       store: inmemory
   replication_factor: 1
   path_prefix: /loki
+  # Keep chunks, the shipped index and rules on the /loki volume.
+  # Without this Loki writes them to the container, and a redeploy removes the log history.
+  storage:
+    filesystem:
+      chunks_directory: /loki/chunks
+      rules_directory: /loki/rules
 
 limits_config:
   per_stream_rate_limit: 16MB
