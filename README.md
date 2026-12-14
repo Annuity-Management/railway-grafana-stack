@@ -101,7 +101,7 @@ This template deploys four interconnected services:
 ### Loki
 - Log aggregation system designed to be cost-effective
 - Horizontally scalable architecture
-- Persistent volume for log storage
+- Persistent volume for log storage, mounted at `/loki`: chunks, index, rules and the write-ahead log all live under it
 
 ### Tempo
 - Distributed tracing system for tracking requests across services
