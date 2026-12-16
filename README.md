@@ -102,6 +102,7 @@ This template deploys four interconnected services:
 - Log aggregation system designed to be cost-effective
 - Horizontally scalable architecture
 - Persistent volume for log storage, mounted at `/loki`: chunks, index, rules and the write-ahead log all live under it
+- Keeps logs for 90 days. Change `retention_period` in `loki/loki.yml` to keep them longer or shorter
 
 ### Tempo
 - Distributed tracing system for tracking requests across services
